@@ -11,6 +11,7 @@ const io = new Server(server);
 const rooms = new Map();
 
 app.use(express.static(path.join(__dirname, "public")));
+app.get('/', (req, res) => { res.sendFile('index.html', {root: path.join(__dirname, 'public')}); });
 app.get("/health", (_req, res) => res.json({ ok: true, app: "Alap Live" }));
 
 io.on("connection", socket => {
